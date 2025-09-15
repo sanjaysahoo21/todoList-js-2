@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="enter anything" class="input"/>
+    <input type="date" class="duedate"/>
+    <button onclick="todoList()">submit</button>
+    <div class="todoItemsList">
+        
+    </div>
+    <script>
+        const inputArray = [];
+        const todoList = () => {
+            const inputElement = document.querySelector('.input');
+            const dueDateInput = document.querySelector('.duedate');
+            const inputValue = inputElement.value;
+            const dueDateValue = dueDateInput.value;
+            inputArray.push({name : inputValue,dueDate : dueDateValue});
+            inputElement.value = '';
+            dueDateInput.value = '';
+            renderList();
+        }   
+        const renderList = () => {
+            let inputHtml = '';
+            const todoListDiv = document.querySelector(".todoItemsList");
+            for(let i=0;i<inputArray.length;i++) {  
+                /*const name = inputArray[i].name;
+                const dueDate = inputArray[i].dueDate;*/
+                const {name,dueDate} = inputArray[i];
+                const inputItem = `<p>${name} - ${dueDate} <button onclick="deleteItem(${i})">delete</button></p>`;
+                inputHtml+= inputItem;
+            }
+            todoListDiv.innerHTML = inputHtml;
+        }    
+
+        function deleteItem(index)  {
+            inputArray.splice(index,1);
+            renderList();
+        }  
+    </script>
+</body>
+</html>
